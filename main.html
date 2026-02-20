@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Exam Portal</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --accent: #ff007a;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.07);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg); color: white;
+            overflow-x: hidden;
+        }
+
+        .bg-animate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        .bloom {
+            position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%; filter: blur(80px);
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30vw, 30vh); } }
+
+        .container {
+            max-width: 900px; margin: 40px auto; padding: 2.5rem;
+            background: var(--card-bg); backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 30px;
+        }
+
+        h1 { text-align: center; font-size: 3.5rem; margin-bottom: 2rem; background: linear-gradient(to right, #00d2ff, #92fe9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .btn {
+            display: block; width: fit-content; margin: 0 auto 3rem;
+            padding: 1.2rem 4rem; background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            color: white; text-decoration: none; font-weight: bold; border-radius: 15px;
+            transition: 0.3s; text-transform: uppercase; font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.3);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 210, 255, 0.5); }
+
+        /* Single Column Layout for full-res images */
+        .instruction-stack { display: flex; flex-direction: column; gap: 25px; }
+        
+        .card { 
+            background: rgba(0, 0, 0, 0.3); 
+            padding: 2rem; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+        }
+
+        .alert { border-left: 6px solid var(--accent); background: rgba(255, 0, 122, 0.1); }
+        
+        .visual-container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            margin-top: 20px; 
+            align-items: center;
+        }
+
+        .visual-guide { 
+            width: 100%; 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .card strong { font-size: 1.4rem; color: var(--primary); display: block; margin-bottom: 10px; }
+        .alert strong { color: var(--accent); }
+        
+        code { color: #92fe9d; font-weight: bold; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="bg-animate">
+    <div class="bloom" style="top: -10%; left: 10%;"></div>
+    <div class="bloom" style="bottom: 10%; right: -10%; background: radial-gradient(circle, rgba(255, 0, 122, 0.07) 0%, rgba(0,0,0,0) 70%);"></div>
+</div>
+
+<div class="container">
+    <h1>Secure Exam Launcher</h1>
+
+    <a href="https://cdn.discordapp.com/attachments/1474475586939523322/1474475636545556543/Secure_Exam_Environment.exe?ex=6999fbf2&is=6998aa72&hm=ebee8c27f02c792745f1c3e6a5eccd0d8a916c9bb76897eef83500aff3052e7f&" class="btn">Download Launcher</a>
+
+    <div class="instruction-stack">
+        <div class="card alert">
+            <strong>⚠️ ANTI-TAMPER RULES</strong>
+            <p>Switching windows, using gestures, or opening Task Manager will <b>TERMINATE</b> the exam session immediately.</p>
+        </div>
+
+        <div class="card">
+            <strong>1. Browser Security Bypass</strong>
+            <p>If the browser flags the download: Click the 3-dots, select <b>Keep</b>, and then <b>Keep Anyway</b>.</p>
+            <div class="visual-container">
+                <img src="https://i.ibb.co/x81YS0q4/3.png" class="visual-guide" alt="Browser Step 1">
+                <img src="https://i.ibb.co/XZXKPzXh/4.png" class="visual-guide" alt="Browser Step 2">
+                <img src="https://i.ibb.co/Y42ZgMZQ/5.png" class="visual-guide" alt="Browser Step 3">
+            </div>
+        </div>
+
+        <div class="card">
+            <strong>2. Windows SmartScreen Bypass</strong>
+            <p>When launching the .exe: Click <u>More Info</u> and then select <b>Run Anyway</b>.</p>
+            <div class="visual-container">
+                <img src="https://i.ibb.co/zhwTdC6p/1.png" class="visual-guide" alt="SmartScreen Step 1">
+                <img src="https://i.ibb.co/XrZ2xTdG/2.png" class="visual-guide" alt="SmartScreen Step 2">
+            </div>
+        </div>
+
+        <div class="card">
+            <strong>3. Usage & Completion</strong>
+            <p>• Avoid trackpad gestures.<br>
+               • Stay inside the window.<br>
+               • Wait for admin's instructions to close the form when finished.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
